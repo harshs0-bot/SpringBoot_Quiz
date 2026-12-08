@@ -44,4 +44,15 @@ public class QuestionService {
         }
         return new ResponseEntity<>("ERROR!", HttpStatus.BAD_REQUEST);
     }
+
+    public ResponseEntity<String> deleteQuestion(Integer id) {
+        questionDao.deleteById(id);
+        try{
+            return new ResponseEntity<>("Deleted successfully",HttpStatus.OK);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return new ResponseEntity<>("Question not found",HttpStatus.NOT_FOUND);
+
+    }
 }
