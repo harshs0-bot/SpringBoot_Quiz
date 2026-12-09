@@ -36,4 +36,8 @@ public class QuestionController {
         return questionService.updateQuestion(id,updateQuestion);
     }
     //delete
+    @DeleteMapping("delete/{id}")
+    public ResponseEntity<String> deleteQuestion(@PathVariable Integer id){
+        return questionService.deleteQuestion(id);
+    }
 }
