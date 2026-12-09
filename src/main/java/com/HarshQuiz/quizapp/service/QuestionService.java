@@ -44,4 +44,25 @@ public class QuestionService {
         }
         return new ResponseEntity<>("ERROR!", HttpStatus.BAD_REQUEST);
     }
+
+    public ResponseEntity<String> updateQuestion(Integer id, Question updateQuestion) {
+        try{
+                return questionDao.findById(id).map(existingQuestion -> {
+                            existingQuestion.setQuestionTitle(updateQuestion.getQuestionTitle());
+                            existingQuestion.setOption1(updateQuestion.getOption1());
+                            existingQuestion.setOption2(updateQuestion.getOption2());
+                            existingQuestion.setOption3(updateQuestion.getOption3());
+                            existingQuestion.setOption4(updateQuestion.getOption4());
+                            existingQuestion.setRightAnswer(updateQuestion.getRightAnswer());
+                            existingQuestion.setDifficultyLevel(updateQuestion.getDifficultyLevel());
+                            existingQuestion.setCategory(updateQuestion.getCategory());
+                    questionDao.save(existingQuestion);
+                    return new ResponseEntity<>("Question updated successfully", HttpStatus.OK);
+                }).orElseGet(() -> new ResponseEntity<>("Question not found",HttpStatus.NOT_FOUND));
+
+        } catch(Exception e){
+            e.printStackTrace();
+        }
+        return new ResponseEntity<>("Id not found",HttpStatus.BAD_REQUEST);
+    }
 }
